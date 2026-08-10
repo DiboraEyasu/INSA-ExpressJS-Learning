@@ -1,0 +1,4 @@
+
+{% extends "base.html" %}
+{% block title %}Roommate Post — Kiray{% endblock %}
+{% block content %}<section class="form-page"><div class="form-intro"><span class="eyebrow">ROOMMATE POST</span><h1>Tell the community what you need.</h1><p>Keep personal contact information private. Connections start through Kiray.</p></div><div class="panel form-panel"><form method="post" class="form-grid">{% csrf_token %}{{ form.as_p }}<button class="btn primary">Publish post</button></form></div></section>{% endblock %}

@@ -1,0 +1,11 @@
+
+{% extends "base.html" %}
+{% block title %}Roommates — Kiray{% endblock %}
+{% block content %}
+<section class="page-head"><span class="eyebrow">ROOMMATE COMMUNITY</span><h1>Find people who fit your plan.</h1><p>Set your preferences, browse posts, and send a connection request.</p><a class="btn primary" href="{% url 'create_roommate_post' %}">Create roommate post</a></section>
+<section class="dashboard-grid">
+<div class="panel"><div class="panel-title"><h2>My preferences</h2></div><form method="post" class="form-grid">{% csrf_token %}{{ preference_form.as_p }}<button class="btn secondary">Save preferences</button></form></div>
+<div class="panel"><div class="panel-title"><h2>Community posts</h2></div>
+{% for post in posts %}<article class="roommate-card"><div class="roommate-avatar">{{ post.user.username|first|upper }}</div><div><span class="eyebrow">{{ post.get_post_type_display }}</span><h3>{{ post.title }}</h3><p>{{ post.description|truncatewords:28 }}</p><div class="card-meta"><span>{{ post.location }}</span><span>{{ post.budget }} / month</span>{% if post.property_type %}<span>{{ post.get_property_type_display }}</span>{% endif %}</div><a class="text-link" href="{% url 'connect_roommate' post.pk %}">Connect →</a></div></article>{% empty %}<p class="muted">No roommate posts yet.</p>{% endfor %}
+</div></section>
+{% endblock %}

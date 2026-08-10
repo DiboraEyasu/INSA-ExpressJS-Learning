@@ -1,0 +1,37 @@
+{% load static %}
+
+<DOCTYPE html>
+    <html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+    <title>Login - Kiray House Rentals</title>
+</head>
+<body>
+    <header>
+
+    </header>
+
+    <main>
+        <section class="">
+            <div class="bg-img">
+                <form action="" class="container">
+                   <h1>Login</h1>
+                    <label for="name">Username</label>
+                    <input type="text" placeholder="Enter username" id="name">
+                    <label for="email">Email</label>
+                    <input type="email" placeholder="Enter Email" id="email">
+                <div class="password-wrapper">
+                    <label for="password">Password</label>
+                    <input type="password" placeholder="Enter Password" id="password">
+               <!--     <span class="eye-icon" id="toggleIcon">👁️</span> -->
+                    <p><a href="">Forgot Password ?</a></p>
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+                <p>Don't have an account? <a href="{% url 'usersignup' %}">Create an account</a></p>
+                </form>
+            </div>
+        </section>
+    </main>
+

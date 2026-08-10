@@ -1,0 +1,4 @@
+
+{% extends "base.html" %}
+{% block title %}Connect — Kiray{% endblock %}
+{% block content %}<section class="form-page narrow"><div class="form-intro"><span class="eyebrow">CONNECT</span><h1>Introduce yourself.</h1><p>You're responding to <strong>{{ post.user.get_username }}</strong>'s post: “{{ post.title }}”.</p></div><div class="panel form-panel"><form method="post" class="form-grid">{% csrf_token %}{{ form.as_p }}<button class="btn primary">Send connection request</button></form></div></section>{% endblock %}

@@ -1,0 +1,22 @@
+
+{% extends "base.html" %}
+{% load socialaccount %}
+{% block title %}Create account — Kiray{% endblock %}
+{% block content %}
+<section class="auth-shell">
+  <div class="auth-card">
+    <span class="eyebrow">JOIN KIRAY</span><h1>Create your account</h1><p class="muted">One account for renting, posting houses, and finding roommates.</p>
+    {% if google_login_enabled %}<a class="google-btn" href="{% provider_login_url 'google' %}"><span>G</span> Sign up with Google</a><div class="or"><span>or use your email</span></div>{% endif %}
+    <form method="post" class="auth-form">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% for field in form %}
+        <label>{{ field.label }}{{ field }}</label>
+        {% if field.errors %}<small class="error">{{ field.errors|striptags }}</small>{% endif %}
+      {% endfor %}
+      <button class="btn primary">Create account</button>
+    </form>
+    <p class="auth-bottom">Already have an account? <a href="{% url 'account_login' %}">Sign in</a></p>
+  </div>
+</section>
+{% endblock %}

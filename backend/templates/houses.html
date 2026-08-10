@@ -1,0 +1,41 @@
+
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Available Houses — Kiray{% endblock %}
+{% block content %}
+<section class="page-head">
+  <span class="eyebrow">AVAILABLE NOW</span>
+  <h1>Find your next place</h1>
+  <p>Public listings are visible to everyone. Sign in to unlock full property details and booking.</p>
+  <form class="search-form" method="get">
+    <input name="q" value="{{ query }}" placeholder="Search by name, area, or keyword">
+    <select name="type">
+      <option value="">All types</option>
+      <option value="one_room" {% if property_type == "one_room" %}selected{% endif %}>One Room</option>
+      <option value="apartment" {% if property_type == "apartment" %}selected{% endif %}>Apartment</option>
+      <option value="house" {% if property_type == "house" %}selected{% endif %}>House</option>
+      <option value="shared" {% if property_type == "shared" %}selected{% endif %}>Shared House</option>
+    </select>
+    <button class="btn primary">Search</button>
+  </form>
+</section>
+<section class="section compact">
+  <div class="house-grid">
+  {% for house in houses %}
+    <article class="house-card">
+      <a href="{% url 'house_detail' house.pk %}" class="card-image">
+        {% if house.image %}<img src="{{ house.image.url }}" alt="{{ house.name }}">{% else %}<img src="{% static 'images/houses/outer.jpg' %}" alt="{{ house.name }}">{% endif %}
+        <span class="status-pill">Available</span>
+      </a>
+      <div class="card-body">
+        <p class="muted">{{ house.location }} · {{ house.get_property_type_display }}</p>
+        <h3>{{ house.name }}</h3>
+        <div class="card-meta"><span>{{ house.bedrooms }} bed</span><span>{{ house.bathrooms }} bath</span>{% if house.furnished %}<span>Furnished</span>{% endif %}</div>
+        <strong class="price">{{ house.price }} <small>/ month</small></strong>
+        <a class="btn small secondary" href="{% url 'house_detail' house.pk %}">{% if user.is_authenticated %}View details{% else %}Sign in for details{% endif %}</a>
+      </div>
+    </article>
+  {% empty %}<div class="empty-state">No matching houses found.</div>{% endfor %}
+  </div>
+</section>
+{% endblock %}

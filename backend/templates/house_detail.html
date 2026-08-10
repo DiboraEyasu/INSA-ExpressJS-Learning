@@ -1,0 +1,28 @@
+
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ house.name }} — Kiray{% endblock %}
+{% block content %}
+<section class="detail">
+  <div class="detail-gallery">
+    {% if house.image %}<img src="{{ house.image.url }}" alt="{{ house.name }}">{% else %}<img src="{% static 'images/houses/outer.jpg' %}" alt="{{ house.name }}">{% endif %}
+  </div>
+  <div class="detail-copy">
+    <span class="eyebrow">VERIFIED LISTING</span>
+    <h1>{{ house.name }}</h1>
+    <p class="location">⌖ {{ house.location }}</p>
+    <div class="price big">{{ house.price }} <small>/ month</small></div>
+    <div class="detail-stats"><div><b>{{ house.bedrooms }}</b><span>Bedrooms</span></div><div><b>{{ house.bathrooms }}</b><span>Bathrooms</span></div><div><b>{% if house.furnished %}Yes{% else %}No{% endif %}</b><span>Furnished</span></div></div>
+    <p>{{ house.description }}</p>
+    {% if house.amenities_list %}<div class="chips">{% for item in house.amenities_list %}<span>{{ item }}</span>{% endfor %}</div>{% endif %}
+    <div class="booking-box">
+      <h3>Request this rental</h3>
+      <form method="post" action="{% url 'book_house' house.pk %}" class="form-grid">
+        {% csrf_token %}{{ booking_form.as_p }}
+        <button class="btn primary">Send rental request</button>
+      </form>
+      <small>The admin will review your request and notify you of the decision.</small>
+    </div>
+  </div>
+</section>
+{% endblock %}

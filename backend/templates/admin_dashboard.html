@@ -1,0 +1,14 @@
+
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — Kiray{% endblock %}
+{% block content %}
+<section class="page-head dashboard-head"><div><span class="eyebrow">STAFF CONTROL</span><h1>Kiray admin dashboard</h1><p>Review community submissions and rental requests before they go live.</p></div></section>
+<section class="stat-grid"><div class="stat"><span>Pending houses</span><b>{{ pending_houses|length }}</b></div><div class="stat"><span>Pending bookings</span><b>{{ pending_bookings|length }}</b></div><div class="stat"><span>Unread admin notifications</span><b>{{ unread_notifications|length }}</b></div></section>
+<section class="dashboard-grid">
+<div class="panel"><div class="panel-title"><h2>House approvals</h2><a href="{% url 'admin_houses' %}">Manage all</a></div>
+{% for house in pending_houses %}<div class="list-row"><div><b>{{ house.name }}</b><small>{{ house.location }} · {{ house.created_by.get_username }}</small></div><div class="actions"><form method="post" action="{% url 'admin_house_action' house.pk 'approve' %}">{% csrf_token %}<button class="btn tiny success">Approve</button></form><form method="post" action="{% url 'admin_house_action' house.pk 'reject' %}">{% csrf_token %}<button class="btn tiny danger">Reject</button></form></div></div>{% empty %}<p class="muted">No pending houses.</p>{% endfor %}
+</div>
+<div class="panel"><div class="panel-title"><h2>Rental requests</h2><a href="{% url 'admin_bookings' %}">Manage all</a></div>
+{% for booking in pending_bookings %}<div class="list-row"><div><b>{{ booking.house.name }}</b><small>{{ booking.user.get_username }} · {{ booking.move_in_date }}</small></div><span class="badge pending">Pending</span></div>{% empty %}<p class="muted">No pending bookings.</p>{% endfor %}
+</div></section>
+{% endblock %}

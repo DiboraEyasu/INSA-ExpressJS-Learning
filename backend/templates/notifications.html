@@ -1,0 +1,4 @@
+
+{% extends "base.html" %}
+{% block title %}Notifications — Kiray{% endblock %}
+{% block content %}<section class="page-head"><span class="eyebrow">INBOX</span><h1>Notifications</h1><p>Your updates, approvals, bookings, and roommate requests.</p></section><section class="panel">{% for note in notifications %}<div class="notification-row"><span class="dot"></span><div><b>{{ note.title }}</b><p>{{ note.message }}</p><small>{{ note.created_at|date:"M d, Y H:i" }}</small>{% if note.link %}<a class="text-link" href="{{ note.link }}">Open →</a>{% endif %}</div></div>{% empty %}<p class="muted">No notifications yet.</p>{% endfor %}</section>{% endblock %}

@@ -1,0 +1,23 @@
+
+{% extends "base.html" %}
+{% load socialaccount %}
+{% block title %}Sign in — Kiray{% endblock %}
+{% block content %}
+<section class="auth-shell">
+  <div class="auth-card">
+    <span class="eyebrow">WELCOME BACK</span><h1>Sign in</h1><p class="muted">Access full house details, booking, and roommate connections.</p>
+    {% if google_login_enabled %}<a class="google-btn" href="{% provider_login_url 'google' %}"><span>G</span> Continue with Google</a><div class="or"><span>or continue with email</span></div>{% endif %}
+    <form method="post" class="auth-form">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <label>Email{{ form.login }}</label>
+      {% if form.login.errors %}<small class="error">{{ form.login.errors|striptags }}</small>{% endif %}
+      <label>Password{{ form.password }}</label>
+      {% if form.password.errors %}<small class="error">{{ form.password.errors|striptags }}</small>{% endif %}
+      {% if form.remember %}<label class="check">{{ form.remember }} Remember me</label>{% endif %}
+      <button class="btn primary">Sign in</button>
+    </form>
+    <p class="auth-bottom">New here? <a href="{% url 'account_signup' %}">Create an account</a></p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,7 @@
+
+{% extends "base.html" %}
+{% block title %}Submit a House — Kiray{% endblock %}
+{% block content %}
+<section class="form-page"><div class="form-intro"><span class="eyebrow">LIST YOUR PLACE</span><h1>Submit a rental</h1><p>Your listing will stay private until a Kiray admin reviews and approves it.</p><div class="notice">✓ Approval protects renters from unverified listings.</div></div>
+<div class="panel form-panel"><form method="post" enctype="multipart/form-data" class="form-grid">{% csrf_token %}{{ form.as_p }}<button class="btn primary">Submit for approval</button></form></div></section>
+{% endblock %}

@@ -1,0 +1,16 @@
+
+{% extends "base.html" %}
+{% block title %}My Dashboard — Kiray{% endblock %}
+{% block content %}
+<section class="page-head dashboard-head"><div><span class="eyebrow">MY KIRAY</span><h1>Hello, {{ user.get_username|default:user.email }}.</h1><p>Manage your listings, rental requests, and roommate activity.</p></div><a class="btn primary" href="{% url 'submit_house' %}">+ Submit a house</a></section>
+<section class="dashboard-grid">
+  <div class="panel"><div class="panel-title"><h2>My house submissions</h2></div>
+    {% for house in houses %}<div class="list-row"><div><b>{{ house.name }}</b><small>{{ house.location }}</small></div><span class="badge {{ house.status }}">{{ house.get_status_display }}</span></div>{% empty %}<p class="muted">You have not submitted a house yet.</p>{% endfor %}
+  </div>
+  <div class="panel"><div class="panel-title"><h2>My rental requests</h2></div>
+    {% for booking in bookings %}<div class="list-row"><div><b>{{ booking.house.name }}</b><small>Move in: {{ booking.move_in_date }}</small></div><span class="badge {{ booking.status }}">{{ booking.get_status_display }}</span></div>{% empty %}<p class="muted">No rental requests yet.</p>{% endfor %}
+  </div>
+</section>
+<section class="panel"><div class="panel-title"><h2>Recent notifications</h2><a href="{% url 'notifications' %}">See all</a></div>
+{% for note in notifications %}<div class="notification-row"><span class="dot"></span><div><b>{{ note.title }}</b><p>{{ note.message }}</p><small>{{ note.created_at|date:"M d, Y H:i" }}</small></div></div>{% empty %}<p class="muted">You're all caught up.</p>{% endfor %}</section>
+{% endblock %}

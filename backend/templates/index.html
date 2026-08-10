@@ -1,0 +1,46 @@
+
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Kiray — Find your next home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">ROOMS • HOMES • ROOMMATES</span>
+    <h1>Find a home that<br><em>feels right.</em></h1>
+    <p>Browse verified rental listings, discover compatible roommates, and send your request from one place.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="{% url 'houselist' %}">Explore houses</a>
+      {% if user.is_authenticated %}<a class="btn ghost" href="{% url 'roommate_hub' %}">Find roommates</a>{% else %}<a class="btn ghost" href="{% url 'account_signup' %}">Join Kiray</a>{% endif %}
+    </div>
+  </div>
+  <div class="hero-image"><img src="{% static 'images/hero/mulubet.jpg' %}" alt="A welcoming home"></div>
+</section>
+
+<section class="section">
+  <div class="section-heading"><div><span class="eyebrow">APPROVED LISTINGS</span><h2>Homes ready for rent</h2></div><a href="{% url 'houselist' %}">View all →</a></div>
+  <div class="house-grid">
+    {% for house in featured_houses %}
+      <article class="house-card">
+        <a href="{% url 'house_detail' house.pk %}" class="card-image">
+          {% if house.image %}<img src="{{ house.image.url }}" alt="{{ house.name }}">{% else %}<img src="{% static 'images/houses/outer.jpg' %}" alt="{{ house.name }}">{% endif %}
+          <span class="status-pill">Available</span>
+        </a>
+        <div class="card-body">
+          <p class="muted">{{ house.location }} · {{ house.get_property_type_display }}</p>
+          <h3>{{ house.name }}</h3>
+          <strong class="price">{{ house.price }} <small>/ month</small></strong>
+          <a class="text-link" href="{% url 'house_detail' house.pk %}">View details {% if not user.is_authenticated %}· sign in required{% endif %} →</a>
+        </div>
+      </article>
+    {% empty %}
+      <div class="empty-state">No approved houses yet. Be the first to submit one from your dashboard.</div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="feature-band">
+  <div><span>01</span><h3>Verified by admin</h3><p>Every user-submitted rental is reviewed before it becomes public.</p></div>
+  <div><span>02</span><h3>Roommate matching</h3><p>Save your preferences and get notified when a suitable home appears.</p></div>
+  <div><span>03</span><h3>Simple requests</h3><p>Book a house or connect with a roommate without leaving Kiray.</p></div>
+</section>
+{% endblock %}
